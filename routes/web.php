@@ -1,12 +1,36 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\RayonController;
+use App\Http\Controllers\Admin\RombelController;
+use App\Http\Controllers\Admin\StudentController;
+// use App\Http\Controllers\Admin\AspirationController;
+use App\Http\Controllers\Student\AspirationController;
+use App\Http\Controllers\Admin\AspirationResponseController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
     return view('pages.landing-page', ['title' => 'Landing Page']);
 })->name('landing-page');
 
+// ADMIN
+// Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+Route::name('admin.')->group(function () {
+    Route::resource('rombels', RombelController::class);
+    Route::resource('rayons', RayonController::class);
+    Route::resource('students', StudentController::class);
+    Route::resource('categories', CategoryController::class);
+    Route::resource('aspirations', AspirationController::class);
+    Route::post('aspiration/{aspiration}/response', [AspirationResponseController::class, 'store'])->name('aspiration.response.store');
+});
+Route::get('aspirations/show', function() {
+    return view('pages.student.aspirations.show');
+});
+
+// STUDENT
+Route::name('student.')->group(function () {
+    Route::resource('aspirations', AspirationController::class);
+});
 
 // STUDENT ROLE
 Route::get('/dashboard-user', function () {
@@ -14,83 +38,17 @@ Route::get('/dashboard-user', function () {
 })->name('dashboard');
 
 // ASPIRATIONS
-Route::get('/aspirations-student', function () {
-    return view('pages.student.aspirations.index', ['title' => 'Aspirations']);
-})->name('aspirations');
+// Route::get('/aspirations-student', function () {
+//     return view('pages.student.aspirations.index', ['title' => 'Aspirations']);
+// })->name('aspirations');
 
-Route::get('/aspirations-student/create', function () {
-    return view('pages.student.aspirations.create', ['title' => 'Create Aspiration']);
-})->name('aspiration.create');
+// Route::get('/aspirations-student/create', function () {
+//     return view('pages.student.aspirations.create', ['title' => 'Create Aspiration']);
+// })->name('aspiration.create');
 
-Route::get('/aspirations-student/detail', function () {
-    return view('pages.student.aspirations.show', ['title' => 'Detail Aspiration']);
-})->name('aspiration.show');
-
-
-// STUDENTS
-Route::get('/students', function () {
-    return view('pages.admin.students.index', ['title' => 'Students']);
-})->name('students');
-
-Route::get('/students/add', function () {
-    return view('pages.admin.students.add', ['title' => 'Add Student']);
-})->name('student.add');
-
-Route::get('/students/edit', function () {
-    return view('pages.admin.students.edit', ['title' => 'Edit Student']);
-})->name('student.edit');
-
-
-// ROMBELS
-Route::get('/rombels', function () {
-    return view('pages.admin.rombels.index', ['title' => 'Rombels']);
-})->name('rombels');
-
-Route::get('/rombels/add', function () {
-    return view('pages.admin.rombels.add', ['title' => 'Add Rombel']);
-})->name('rombel.add');
-
-Route::get('/rombels/edit', function () {
-    return view('pages.admin.rombels.edit', ['title' => 'Edit Rombel']);
-})->name('rombel.edit');
-
-
-// RAYONS
-Route::get('/rayons', function () {
-    return view('pages.admin.rayons.index', ['title' => 'Rayons']);
-})->name('rayons');
-
-Route::get('/rayons/add', function () {
-    return view('pages.admin.rayons.add', ['title' => 'Add Rayon']);
-})->name('rayon.add');
-
-Route::get('/rayons/edit', function () {
-    return view('pages.admin.rayons.edit', ['title' => 'Edit Rayon']);
-})->name('rayon.edit');
-
-
-// CATEGORIES
-Route::get('/categories', function() {
-    return view('pages.admin.categories.index', ['title' => 'Categories']);
-})->name('categories');
-
-Route::get('/categories/add', function() {
-    return view('pages.admin.categories.add', ['title' => 'Add Category']);
-})->name('category.add');
-
-Route::get('/categories/edit', function() {
-    return view('pages.admin.categories.edit', ['title' => 'Edit Category']);
-})->name('category.edit');
-
-
-// ASPIRATIONS
-Route::get('/aspirations', function () {
-    return view('pages.admin.aspirations.index', ['title' => 'Aspirations']);
-})->name('aspirations');
-
-Route::get('/aspirations-detail', function () {
-    return view('pages.admin.aspirations.detail', ['title' => 'Aspiration Detail']);
-})->name('aspiration.detail');
+// Route::get('/aspirations-student/detail', function () {
+//     return view('pages.student.aspirations.show', ['title' => 'Detail Aspiration']);
+// })->name('aspiration.show');
 
 
 
@@ -180,25 +138,3 @@ Route::get('/image', function () {
 Route::get('/videos', function () {
     return view('pages.ui-elements.videos', ['title' => 'Videos']);
 })->name('videos');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

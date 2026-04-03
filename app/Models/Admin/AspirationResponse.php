@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Admin;
 
+use App\Models\Student\Aspiration;
 use Illuminate\Database\Eloquent\Model;
 
 class AspirationResponse extends Model

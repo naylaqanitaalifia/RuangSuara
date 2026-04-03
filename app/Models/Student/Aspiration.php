@@ -1,7 +1,10 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Student;
 
+use App\Models\Admin\AspirationResponse;
+use App\Models\Admin\Category;
+use App\Models\Admin\Student;
 use Illuminate\Database\Eloquent\Model;
 
 class Aspiration extends Model
@@ -13,7 +16,11 @@ class Aspiration extends Model
         'description',
         'location',
         'proof',
-    ]; 
+    ];
+
+    protected $casts = [
+        'proof' => 'array'
+    ];
 
     public function student() {
         return $this->belongsTo(Student::class);

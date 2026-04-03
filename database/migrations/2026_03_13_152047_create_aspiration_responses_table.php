@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('admin_id')->constrained()->cascadeOnDelete();
             $table->foreignId('aspiration_id')->constrained()->cascadeOnDelete();
-            $table->enum('status', ['Menunggu', 'Proses', 'Selesai'])->default('Menunggu');
+            // $table->enum('status', ['Menunggu', 'Proses', 'Selesai'])->default('Menunggu');
             $table->text('feedback');
             $table->timestamps();
         });

@@ -15,17 +15,17 @@
             </p>
         </div>
 
-        <form :action="'/students/' + studentId" method="POST" class="flex flex-col gap-3 sm:flex-row-reverse sm:justify-center">
+        <form :action="`/rombels/${itemId}`" method="POST" class="flex flex-col gap-3 sm:flex-row-reverse sm:justify-center">
             @csrf
             @method('DELETE')
-            
-            <button type="submit" 
+
+            <button type="submit"
                 class="flex w-full justify-center rounded-lg bg-red-600 px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-700 sm:w-auto">
                 Yes, delete it
             </button>
-            
-            <button type="button" 
-                @click="open = false" 
+
+            <button type="button"
+                @click="open = false"
                 class="flex w-full justify-center rounded-lg border border-gray-300 bg-white px-6 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 sm:w-auto dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
                 Cancel
             </button>

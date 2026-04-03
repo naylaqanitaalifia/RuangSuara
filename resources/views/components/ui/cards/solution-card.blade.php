@@ -10,7 +10,7 @@
 
     <div class="absolute inset-0 flex flex-col justify-end p-6 text-secondary">
         <h3 class="text-lg font-semibold transition-all duration-300 transform group-hover:-translate-y-2">{{ $title }}</h3>
-        <div class="max-h-0 overflow-hidden opacity-0 transition-all duration-500 ease-in-out group-hover:max-h-40 group-hover:opacity-100">
+        <div class="max-h-40 opacity-100 md:max-h-0 md:opacity-0 overflow-hidden transition-all duration-500 ease-in-out group-hover:max-h-40 group-hover:opacity-100">
             <p class="text-sm">{{ $description }}</p>
         </div>
     </div>

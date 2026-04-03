@@ -9,34 +9,35 @@ class MenuHelper
         return [
             [
                 'icon' => 'dashboard',
-                'name' => 'Dashboard',
-                'subItems' => [
-                    ['name' => 'Ecommerce', 'path' => '/'],
-                ],
+                'name' => 'Beranda',
+                'path' => '/dashboard',
+                // 'subItems' => [
+                //     ['name' => 'Ecommerce', 'path' => '/'],
+                // ],
             ],
             [
                 'icon' => 'students',
-                'name' => 'Students',
+                'name' => 'Siswa',
                 'path' => '/students',
             ],
             [
                 'icon' => 'rombels',
-                'name' => 'Rombels',
+                'name' => 'Rombel',
                 'path' => '/rombels',
             ],
             [
                 'icon' => 'rayons',
-                'name' => 'Rayons',
+                'name' => 'Rayon',
                 'path' => '/rayons',
             ],
             [
                 'icon' => 'categories',
-                'name' => 'Categories',
+                'name' => 'Kategori',
                 'path' => '/categories',
             ],
             [
                 'icon' => 'aspirations',
-                'name' => 'Aspirations',
+                'name' => 'Aspirasi',
                 'path' => '/aspirations',
             ],
             [

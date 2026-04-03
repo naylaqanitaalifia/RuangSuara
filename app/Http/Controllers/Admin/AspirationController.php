@@ -1,18 +1,23 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
-use App\Models\Aspiration;
+use App\Http\Controllers\Controller;
+use App\Models\Student\Aspiration;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class AspirationController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
-        //
+        $aspirations = Aspiration::with(['student.user', 'category'])->latest()->paginate(10);
+        // dd($aspirations);
+        return view('pages.admin.aspirations.index', compact('aspirations'));
     }
 
     /**
@@ -34,23 +39,22 @@ class AspirationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Aspiration $aspiration)
+    public function show(Aspiration $aspiration): View
     {
-        //
+        return view('pages.admin.aspirations.detail', compact('aspiration'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Aspiration $aspiration)
+    public function edit(Aspiration $aspiration): View
     {
-        //
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Aspiration $aspiration)
+    public function update(Request $request, string $id)
     {
         //
     }
@@ -58,7 +62,7 @@ class AspirationController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Aspiration $aspiration)
+    public function destroy(Aspiration $aspiration): RedirectResponse
     {
         //
     }

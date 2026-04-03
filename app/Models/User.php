@@ -55,7 +55,7 @@ class User extends Authenticatable
         return $this->hasOne(Student::class);
     }
 
-   public function getRoleAttributes() {
+   public function getRoleAttribute() {
         if ($this->admin()->exists()) return 'admin';
         if ($this->student()->exists()) return 'student';
 

@@ -1,30 +1,31 @@
 @extends('layouts.app')
 
 @section('content')
-    <x-common.page-breadcrumb 
+    <x-common.page-breadcrumb
         pageTitle="Edit Rombel"
         :breadcrumbs="[
-            ['label' => 'Rombels', 'url' => route('rombels')],
-            ['label' => 'Edit Rombel', 'url' => route('rombel.edit')],
+            ['label' => 'Rombel', 'url' => route('admin.rombels.index')],
+            ['label' => 'Edit Rombel', 'url' => route('admin.rombels.edit', $rombel)],
         ]"
     />
 
     <x-common.component-card>
-        <form action="#" method="POST" class="space-y-6">
+        <form action="{{ route('admin.rombels.update', $rombel) }}" method="POST" class="space-y-6">
             @csrf
-            <x-form.form-elements.input 
-                label="Rombel Name" 
-                name="name" 
-                placeholder="Input rombel name" 
-                required 
+            @method('PUT')
+            <x-form.form-elements.input
+                label="Nama Rombel"
+                name="name"
+                placeholder="Masukkan nama rombel"
+                :value="$rombel->name"
             />
 
             <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
-                <a href="{{ route('rombels') }}" class="flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-theme-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200">
+                <a href="{{ route('admin.rombels.index') }}" class="flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-theme-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200">
                     Kembali
                 </a>
                 <button type="submit" class="flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600 transition">
-                    Save Changes
+                    Simpan Perubahan
                 </button>
             </div>
         </form>

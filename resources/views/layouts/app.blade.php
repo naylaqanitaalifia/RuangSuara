@@ -83,17 +83,17 @@
             const theme = savedTheme || systemTheme;
             if (theme === 'dark') {
                 document.documentElement.classList.add('dark');
-                document.body.classList.add('dark', 'bg-gray-900');
+                // document.body.classList.add('dark', 'bg-gray-900');
             } else {
                 document.documentElement.classList.remove('dark');
-                document.body.classList.remove('dark', 'bg-gray-900');
+                // document.body.classList.remove('dark', 'bg-gray-900');
             }
         })();
     </script>
 </head>
 
 @php
-    $userRole = 'student';
+    $userRole = 'admin';
 @endphp
 
 <body
@@ -130,6 +130,27 @@
                 @include('layouts.app-header')
                 <!-- app header end -->
                 <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+                    <div class="fixed bottom-4 right-4 z-50 w-80">
+                        {{-- Success Message --}}
+                        @if (session('success'))
+                            <div class="mb-4">
+                                <x-ui.alert
+                                    variant="success"
+                                    :message="session('success')"
+                                />
+                            </div>
+                        @endif
+
+                        {{-- Error Message --}}
+                        @if (session('error'))
+                            <div class="mb-4">
+                                <x-ui.alert
+                                    variant="error"
+                                    :message="session('error')"
+                                />
+                            </div>
+                        @endif
+                    </div>
                     @yield('content')
                 </div>
             </div>

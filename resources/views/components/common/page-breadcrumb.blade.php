@@ -9,7 +9,7 @@
 @endphp
 
 {{-- @if (auth()->user()->role === 'admin')     --}}
-@if ($userRole === 'admin')    
+@if ($userRole === 'admin')
     <div class="flex flex-col gap-1 mb-6">
         <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90">
             {{ $pageTitle }}
@@ -21,7 +21,7 @@
                         class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-brand-400"
                         href="{{ url('/') }}"
                     >
-                        Home
+                        Beranda
                         <svg
                             class="stroke-current"
                             width="17"
@@ -40,7 +40,7 @@
                         </svg>
                     </a>
                 </li>
-                @foreach ($breadcrumbs as $item)    
+                @foreach ($breadcrumbs as $item)
                     <li>
                         @if (!$loop->last)
                             <a class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-brand-400"
@@ -69,7 +69,7 @@
                         class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-brand-400"
                         href="{{ url('/') }}"
                     >
-                        Home
+                        Beranda
                         <svg
                             class="stroke-current"
                             width="17"
@@ -88,7 +88,7 @@
                         </svg>
                     </a>
                 </li>
-                @foreach ($breadcrumbs as $item)    
+                @foreach ($breadcrumbs as $item)
                     <li>
                         @if (!$loop->last)
                             <a class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-brand-400"
@@ -118,6 +118,9 @@
             @endif
         </div>
 
+        <div class="">
+
+        </div>
     </div>
 @endif
 

@@ -1,49 +1,20 @@
 @extends('layouts.app')
 
 @section('content')
-@php
-    $aspirations = [
-        [
-            'status' => 'Selesai', 
-            'title' => 'AC Bocor & Panas', 
-            'location' => 'Lab Komputer 2', 
-            'date' => '1 Maret 2026', 
-            'image' => 'https://images.unsplash.com/photo-1595844730298-b960ff98fee0?auto=format&fit=crop&w=800&q=80', 
-            'description' => 'AC mengeluarkan air dan suhu tetap panas meski sudah diatur ke suhu rendah.', 
-            'feedback' => 'AC sudah diperbaiki oleh tim sarana.'
-        ],
-        [
-            'status' => 'Diproses', 
-            'title' => 'Lampu Kelas Mati', 
-            'location' => 'Kelas XI PPLG 1', 
-            'date' => '27 Februari 2026', 
-            'image' => 'https://images.unsplash.com/photo-1581092583537-20d51b4b4f1b?auto=format&fit=crop&w=800&q=80', 
-            'description' => 'Lampu di bagian belakang kelas tidak menyala sehingga agak gelap saat belajar.', 
-            'feedback' => null
-        ],
-    ];
-@endphp
-
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
-            <x-common.page-breadcrumb 
-                pageTitle="Aspirasi" 
-                subtitle="Daftar semua laporan yang pernah kamu kirim" 
+            <x-common.page-breadcrumb
+                pageTitle="Aspirasi"
+                subtitle="Daftar semua laporan yang pernah kamu kirim"
                 :breadcrumbs="[
-                    ['label' => 'Aspirasi', 'url' => route('aspirations')]
-                ]" 
+                    ['label' => 'Aspirasi', 'url' => route('student.aspirations.index')]
+                ]"
             />
 
-            <x-ui.button2 
-                variant="primary" 
-                size="sm" 
-                class=""
-            >
-                @section('startIcon')
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                @endsection
+            <a href="{{ route('student.aspirations.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 Buat Aspirasi
-            </x-ui.button2>
+            </a>
         </div>
 
 
@@ -68,24 +39,41 @@
                     <a href="#" class="pb-2 text-gray-500 hover:text-gray-800">Diproses</a>
                     <a href="#" class="pb-2 text-gray-500 hover:text-gray-800">Selesai</a>
                 </nav>
-                
+
                 <x-ui.search-bar></x-ui.search-bar>
 
             </div>
 
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach ($aspirations as $aspiration)
+                @forelse ($aspirations as $aspiration)
                     <x-dashboard.aspiration-card
-                        :status="$aspiration['status']"
-                        :title="$aspiration['title']"
-                        :location="$aspiration['location']"
-                        :date="$aspiration['date']"
-                        :image="$aspiration['image']"
-                        :description="$aspiration['description']"
-                        :feedback="$aspiration['feedback'] ?? null" 
+                        :id="$aspiration->id"
+                        :status="$aspiration->status"
+                        :title="$aspiration->title"
+                        :location="$aspiration->location"
+                        :category="$aspiration->category->name"
+                        :date="$aspiration->created_at->format('d M Y')"
+                        :proof="$aspiration->proof"
+                        :description="$aspiration->description"
+                        :feedback="$aspiration->feedback ?? null"
                     />
-                @endforeach
+                @empty
+                    <div class="col-span-3 flex flex-col items-center justify-center py-24 text-center">
+                        <div class="text-6xl mb-4">📭</div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Belum ada laporan nih!</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xs mb-6">
+                            Kamu belum pernah bikin aspirasi. Kalau ada fasilitas sekolah yang rusak, yuk laporin sekarang!
+                        </p>
+                        <a href="{{ route('student.aspirations.create') }}"
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Buat Aspirasi Pertamamu
+                        </a>
+                    </div>
+                @endforelse
             </div>
         {{-- </x-common.component-card> --}}
 

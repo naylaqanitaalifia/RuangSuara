@@ -49,7 +49,12 @@
     $icon = $icons[$variant] ?? $icons['info'];
 @endphp
 
-<div class="rounded-xl border p-4 {{ $containerClass }}">
+<div
+    x-data="{ show: true }"
+    x-show="show"
+    x-init="setTimeout(() => show = false, 3000)"
+    x-transition
+    class="rounded-xl border p-3 {{ $containerClass }}">
     <div class="flex items-start gap-3">
         <div class="-mt-0.5 {{ $iconClass }}">
             {!! $icon !!}
@@ -67,8 +72,8 @@
             @endif
 
             @if($showLink)
-                <a 
-                    href="{{ $linkHref }}" 
+                <a
+                    href="{{ $linkHref }}"
                     class="inline-block mt-3 text-sm font-medium text-gray-500 underline dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                 >
                     {{ $linkText }}

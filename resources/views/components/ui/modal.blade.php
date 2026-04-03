@@ -3,7 +3,7 @@
     'showCloseButton' => true,
 ])
 
-<div 
+<div
 {{-- x-data="{
     open: @js($isOpen),
     init() {
@@ -16,8 +16,8 @@
         });
     }
 }"  --}}
-    x-data="{ open: false }"
-    @modal-open.window="open = true; studentId = $event.detail.id; studentName = $event.detail.name"
+    x-data="{ open: false, itemId: '', itemName: '' }"
+    @modal-open.window="open = true; itemId = $event.detail.id; itemName = $event.detail.name"
     x-show="open" x-cloak @keydown.escape.window="open = false"
     class="modal fixed inset-0 z-99999 flex items-center justify-center overflow-y-auto p-5"
     {{ $attributes->except('class') }}>

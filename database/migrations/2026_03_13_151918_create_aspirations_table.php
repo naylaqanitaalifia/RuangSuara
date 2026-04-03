@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->string('location');
-            $table->string('proof');
+            $table->enum('status', ['Menunggu', 'Proses', 'Selesai'])->default('Menunggu');
+            $table->json('proof');
             $table->timestamps();
         });
     }

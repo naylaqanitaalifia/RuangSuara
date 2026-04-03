@@ -43,13 +43,13 @@
             'status' => 'Delivered',
         ],
     ];
-    
+
     $productsList = !empty($products) ? $products : $defaultProducts;
-    
+
     // Helper function for status classes
     $getStatusClasses = function($status) {
         $baseClasses = 'rounded-full px-2 py-0.5 text-theme-xs font-medium';
-        
+
         return match($status) {
             'Delivered' => $baseClasses . ' bg-success-50 text-success-600 dark:bg-success-500/15 dark:text-success-500',
             'Pending' => $baseClasses . ' bg-warning-50 text-warning-600 dark:bg-warning-500/15 dark:text-orange-400',
@@ -62,7 +62,7 @@
 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 pb-3 pt-4 dark:border-gray-800 dark:bg-white/[0.03] sm:px-6">
     <div class="flex flex-col gap-2 mb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">Recent Orders</h3>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">Aspirasi Terbaru</h3>
         </div>
 
         <div class="flex items-center gap-3">
